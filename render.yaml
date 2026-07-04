@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: modern-menswear-store-api
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: CLIENT_URL
+        sync: false
+      - key: STORE_NAME
+        value: Modern Store
+      - key: STORE_SUPPORT_EMAIL
+        value: support@modernstore.dev
+      - key: STRIPE_CURRENCY
+        value: usd

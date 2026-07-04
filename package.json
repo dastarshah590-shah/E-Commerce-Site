@@ -1,0 +1,24 @@
+{
+  "name": "modern-animated-dotnet-ecommerce-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional animated ecommerce store with React, Vite, Tailwind, Framer Motion, and a .NET 8 API backend.",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"dotnet run --project server/ModernStore.Api.csproj\" \"npm run dev --workspace client\"",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "dotnet run --project server/ModernStore.Api.csproj",
+    "build": "npm run build --workspace client && dotnet build server/ModernStore.Api.csproj",
+    "build:client": "npm run build --workspace client",
+    "build:server": "dotnet build server/ModernStore.Api.csproj",
+    "preview:dist": "node scripts/serve-dist.mjs",
+    "start": "dotnet run --project server/ModernStore.Api.csproj",
+    "lint": "npm run lint --workspace client",
+    "check:env": "node scripts/check-env.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
